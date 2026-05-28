@@ -158,7 +158,7 @@ body::before {
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: calc(clamp(220px, 28vh, 280px) + 96px);
+    height: calc(clamp(340px, 42vh, 440px) + 96px);
     background: #3D2F1F;
     z-index: 0;
     pointer-events: none;
@@ -2206,7 +2206,7 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
    ============================================================ */
 .fhero {
     position: relative;
-    min-height: clamp(220px, 28vh, 280px);
+    min-height: clamp(340px, 42vh, 440px);
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -2693,14 +2693,14 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     letter-spacing: -0.005em;
 }
 .rumini-chip:hover {
-    background: #15110A;
-    border-color: #15110A;
+    background: #5A000B;
+    border-color: #5A000B;
     color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(21, 17, 10, 0.14);
+    box-shadow: 0 8px 20px rgba(90, 0, 11, 0.22);
 }
 .rumini-chip-icon {
-    width: 28px; height: 28px;
+    width: 32px; height: 32px;
     border-radius: 50%;
     background: rgba(176, 1, 18, 0.10);
     color: #B00112;
@@ -2710,7 +2710,7 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     transition: all 0.25s var(--ease);
     flex-shrink: 0;
 }
-.rumini-chip-icon svg { width: 14px; height: 14px; }
+.rumini-chip-icon svg { width: 17px; height: 17px; }
 .rumini-chip:hover .rumini-chip-icon {
     background: #B00112;
     color: #FFFFFF;
@@ -2737,109 +2737,91 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(14px, 1.4vw, 22px);
+    align-items: stretch;
 }
 
 .rumini-treatment-card {
     position: relative;
-    aspect-ratio: 3 / 4.6;
-    min-height: 480px;
-    border-radius: 26px;
+    min-height: 540px;
+    border-radius: 24px;
     overflow: hidden;
-    display: block;
-    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    color: #15110A;
     text-decoration: none;
+    background: #FFFFFF;
     isolation: isolate;
     box-shadow:
-        0 18px 44px rgba(26, 26, 26, 0.14),
-        0 6px 14px rgba(26, 26, 26, 0.08);
+        0 1px 0 rgba(21, 17, 10, 0.04),
+        0 12px 32px rgba(21, 17, 10, 0.06),
+        0 4px 10px rgba(21, 17, 10, 0.04);
     transform: translateY(0) scale(1);
     transition:
         transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
         box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
     cursor: pointer;
-}
-.rumini-treatment-card img {
-    position: absolute;
-    inset: 0;
-    z-index: -3;
-    width: 100%;
+    border: 1px solid rgba(21, 17, 10, 0.06);
     height: 100%;
-    object-fit: cover;
-    transform: scale(1.01);
-    transition:
-        transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
-        filter 600ms ease;
-}
-.rumini-card-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(10, 10, 10, 0.10) 0%,
-            rgba(10, 10, 10, 0.40) 48%,
-            rgba(10, 10, 10, 0.92) 100%
-        );
-    transition: background 500ms ease;
-}
-.rumini-card-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(176, 1, 18, 0) 0%,
-        rgba(176, 1, 18, 0.30) 50%,
-        rgba(122, 0, 15, 0.85) 100%
-    );
-    opacity: 0;
-    transition: opacity 500ms ease;
 }
 
-/* ---------- Card content ---------- */
-.rumini-card-content {
+/* Top illustration tile — fixed proportion that doesn't squeeze content */
+.pq-tile {
     position: relative;
-    z-index: 1;
+    flex: 0 0 260px;
+    overflow: hidden;
+    border-radius: 22px 22px 0 0;
+}
+.pq-tile-illust {
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
-    padding: 22px 22px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: block;
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.rumini-card-top {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+.rumini-treatment-card:hover .pq-tile-illust {
+    transform: scale(1.04);
 }
+
+/* Top-left kicker pill sits over the illustration */
 .rumini-card-kicker {
+    position: absolute;
+    top: 14px; left: 14px;
+    z-index: 2;
     display: inline-flex;
-    padding: 6px 12px;
+    padding: 5px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(21, 17, 10, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     font-family: 'Poppins', var(--sans);
-    font-size: 10.5px;
+    font-size: 9px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.10em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.95);
+    color: #3E372A;
+    white-space: nowrap;
+    max-width: calc(100% - 28px);
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+/* Top-right badge pill (the red price/offer chip) */
 .rumini-card-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    z-index: 2;
     display: inline-flex;
-    padding: 6px 12px;
+    padding: 5px 10px;
     border-radius: 999px;
     background: #B00112;
     color: #FFFFFF;
     font-family: 'Poppins', var(--sans);
-    font-size: 11px;
+    font-size: 9.5px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    box-shadow: 0 6px 14px rgba(176, 1, 18, 0.32);
+    box-shadow: 0 4px 12px rgba(176, 1, 18, 0.28);
     white-space: nowrap;
 }
 .rumini-card-badge em {
@@ -2848,34 +2830,39 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     color: #FFFFFF;
 }
 
-.rumini-card-bottom {
+/* Body sits below illustration on white */
+.rumini-card-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 22px 22px 22px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    background: #FFFFFF;
 }
 .rumini-card-content h3 {
     margin: 0;
     font-family: var(--serif);
-    font-size: clamp(26px, 2.2vw, 36px);
-    line-height: 0.98;
+    font-size: clamp(24px, 2vw, 30px);
+    line-height: 1.0;
     letter-spacing: -0.025em;
     font-weight: 500;
-    color: #FFFFFF;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+    color: #15110A;
     text-wrap: balance;
 }
 .rumini-card-content p {
     margin: 0;
     font-family: var(--sans);
     font-size: 13.5px;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.5;
+    color: #3E372A;
     font-weight: 400;
 }
 .rumini-card-trust {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 4px 0 0;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -2887,7 +2874,7 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     font-family: 'Poppins', var(--sans);
     font-size: 12px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.94);
+    color: #2A2519;
     letter-spacing: -0.002em;
 }
 .rumini-card-trust li svg {
@@ -2895,7 +2882,7 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     height: 14px;
     flex-shrink: 0;
     color: #FFFFFF;
-    background: rgba(176, 1, 18, 0.95);
+    background: #B00112;
     border-radius: 50%;
     padding: 2px;
 }
@@ -2903,25 +2890,21 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     width: 100%;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 8px;
-    padding: 13px 18px;
+    padding: 14px 18px;
     border-radius: 100px;
-    background: #FFFFFF;
-    color: #15110A;
+    background: #15110A;
+    color: #FFFFFF;
     font-family: var(--sans);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     transition:
-        transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
         background 340ms ease,
         color 340ms ease,
-        box-shadow 340ms ease;
+        padding 340ms ease;
     letter-spacing: -0.005em;
-    margin-top: 4px;
+    margin-top: auto;
 }
 .rumini-card-cta svg {
     width: 16px; height: 16px;
@@ -2936,37 +2919,28 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
 /* ---------- Hover states ---------- */
 .rumini-treatment-card:hover,
 .rumini-treatment-card:focus-visible {
-    transform: translateY(-8px) scale(1.012);
+    transform: translateY(-6px);
     box-shadow:
-        0 28px 64px rgba(26, 26, 26, 0.22),
-        0 10px 22px rgba(26, 26, 26, 0.14);
-}
-.rumini-treatment-card:hover img,
-.rumini-treatment-card:focus-visible img {
-    transform: scale(1.07);
-    filter: saturate(1.08) contrast(1.02);
-}
-.rumini-treatment-card:hover .rumini-card-overlay::after,
-.rumini-treatment-card:focus-visible .rumini-card-overlay::after {
-    opacity: 1;
+        0 1px 0 rgba(21, 17, 10, 0.06),
+        0 24px 48px rgba(21, 17, 10, 0.12),
+        0 8px 18px rgba(21, 17, 10, 0.08);
+    border-color: rgba(21, 17, 10, 0.1);
 }
 .rumini-treatment-card:hover .rumini-card-cta,
 .rumini-treatment-card:focus-visible .rumini-card-cta {
-    background: #FFFFFF;
-    color: #B00112;
-    box-shadow: 0 14px 30px rgba(0,0,0,0.20);
+    background: #B00112;
 }
 .rumini-treatment-card:hover .rumini-card-cta svg,
 .rumini-treatment-card:focus-visible .rumini-card-cta svg {
-    transform: translateX(5px);
+    transform: translateX(4px);
 }
 .rumini-treatment-card:focus-visible {
     outline: 3px solid rgba(176, 1, 18, 0.45);
     outline-offset: 4px;
 }
 
-/* Soft animated shine sweep on hover */
-.rumini-treatment-card::after {
+/* Subtle shine sweep over the illustration tile only */
+.pq-tile::after {
     content: "";
     position: absolute;
     top: 0;
@@ -2978,13 +2952,47 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     background: linear-gradient(
         110deg,
         transparent,
-        rgba(255,255,255,0.18),
+        rgba(255,255,255,0.30),
         transparent
     );
     transform: skewX(-14deg);
     transition: left 850ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.rumini-treatment-card:hover::after { left: 130%; }
+.rumini-treatment-card:hover .pq-tile::after { left: 130%; }
+
+/* ----- Illustration animations (subtle, premium) ----- */
+@keyframes pqFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-6px) rotate(0.4deg); }
+}
+@keyframes pqFloatSlow {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+@keyframes pqDrop {
+    0%   { opacity: 0; transform: translateY(-4px); }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(14px); }
+}
+@keyframes pqSway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50%      { transform: rotate(1.5deg); }
+}
+@keyframes pqSparkle {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    50%      { opacity: 1; transform: scale(1); }
+}
+.pq-anim-float { animation: pqFloat 5s ease-in-out infinite; transform-origin: center; }
+.pq-anim-float-slow { animation: pqFloatSlow 7s ease-in-out infinite; transform-origin: center; }
+.pq-anim-drop { animation: pqDrop 2.4s ease-in infinite; transform-origin: center; }
+.pq-anim-sway { animation: pqSway 6s ease-in-out infinite; transform-origin: center bottom; }
+.pq-anim-sparkle { animation: pqSparkle 2.6s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+    .pq-anim-float, .pq-anim-float-slow, .pq-anim-drop, .pq-anim-sway, .pq-anim-sparkle {
+        animation: none;
+    }
+}
 
 /* ---------- Integrated trust bar below cards ---------- */
 .rumini-treatment-trustbar {
@@ -3055,8 +3063,8 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
         gap: 20px;
     }
     .rumini-treatment-card {
-        aspect-ratio: 5 / 3.6;
-        min-height: 380px;
+        aspect-ratio: 5 / 5;
+        min-height: 500px;
     }
     .rumini-treatment-trustbar {
         grid-template-columns: repeat(3, 1fr);
@@ -3091,11 +3099,12 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
     }
     .rumini-treatment-card {
         aspect-ratio: auto;
-        min-height: 460px;
+        min-height: 480px;
         border-radius: 22px;
     }
+    .pq-tile { flex: 0 0 240px; }
     .rumini-card-content { padding: 22px; }
-    .rumini-card-content h3 { font-size: clamp(28px, 8vw, 36px); }
+    .rumini-card-content h3 { font-size: clamp(26px, 7vw, 32px); }
     .rumini-card-content p { font-size: 14.5px; }
     .rumini-card-trust li { font-size: 12.5px; }
     .rumini-quickpick {
@@ -4959,10 +4968,10 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
 .faq-item.open + .faq-item::before,
 .faq-item.open { border-bottom-color: var(--red); }
 .faq-q {
-    padding: 28px 0;
+    padding: 22px 0;
     display: flex;
     align-items: baseline;
-    gap: 28px;
+    gap: 18px;
     cursor: pointer;
     transition: padding 0.4s var(--ease);
 }
@@ -4983,7 +4992,7 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
 .faq-item.open .faq-num { color: var(--red); }
 .faq-q-text {
     font-family: var(--serif);
-    font-size: clamp(18px, 1.6vw, 21px);
+    font-size: clamp(16px, 1.3vw, 19px);
     line-height: 1.35;
     font-weight: 500;
     color: var(--ink-text);
@@ -8061,7 +8070,17 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                             <div class="mega-label">Popular Treatments</div>
                             <a class="mega-pcard" onclick="go('weight-loss')">
                                 <div class="mega-pcard-thumb mega-pthumb-weight">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" fill="#E8D6B8"/><g transform="translate(20 22)"><rect x="-3" y="-12" width="6" height="20" rx="1.5" fill="#FFFFFF"/><rect x="-4" y="-13" width="8" height="6" rx="2" fill="#7A000F"/><rect x="-1.5" y="8" width="3" height="6" fill="#888"/></g></svg>
+                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
+                                        <!-- Balance scale -->
+                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                                            <path d="M20 11v3"/>
+                                            <path d="M13 30h14"/>
+                                            <path d="M15 30V18h10v12"/>
+                                            <path d="M11 18h18l-2-3.5H13L11 18z"/>
+                                            <path d="M15 22h10"/>
+                                        </g>
+                                    </svg>
                                 </div>
                                 <div class="mega-pcard-body">
                                     <div class="mega-pcard-title">Weight Loss</div>
@@ -8070,7 +8089,14 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                             </a>
                             <a class="mega-pcard" onclick="go('ed')">
                                 <div class="mega-pcard-thumb mega-pthumb-sexual">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" fill="#D6E0EC"/><path d="M 9,17 L 14,11 L 26,11 L 31,17 L 26,23 L 14,23 Z" fill="#2D6FBA"/></svg>
+                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
+                                        <!-- Capsule pill -->
+                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                                            <path d="M16 28 28 16a4.5 4.5 0 0 0-6.4-6.4L9.6 21.6a4.5 4.5 0 0 0 6.4 6.4Z"/>
+                                            <path d="m14 14 6 6"/>
+                                        </g>
+                                    </svg>
                                 </div>
                                 <div class="mega-pcard-body">
                                     <div class="mega-pcard-title">Sexual Health</div>
@@ -8079,7 +8105,17 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                             </a>
                             <a class="mega-pcard" onclick="go('hair-loss')">
                                 <div class="mega-pcard-thumb mega-pthumb-hair">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" fill="#E8D6BD"/><g transform="translate(20 22)"><ellipse cx="0" cy="-6" rx="8" ry="10" fill="#D4A988"/><path d="M -8,-12 Q -10,-16 -4,-17 Q 0,-17 4,-16" fill="#3A2818"/></g></svg>
+                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
+                                        <!-- Hair strands -->
+                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                                            <path d="M13 30V18"/>
+                                            <path d="M17 30V14"/>
+                                            <path d="M21 30V11"/>
+                                            <path d="M25 30V16"/>
+                                            <path d="M11 30h18"/>
+                                        </g>
+                                    </svg>
                                 </div>
                                 <div class="mega-pcard-body">
                                     <div class="mega-pcard-title">Hair Loss</div>
@@ -8088,7 +8124,16 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                             </a>
                             <a class="mega-pcard" href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">
                                 <div class="mega-pcard-thumb mega-pthumb-minor">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" fill="#E2D6BE"/><rect x="13" y="11" width="14" height="18" rx="2" fill="#FFFFFF" stroke="#7A000F" stroke-width="1.2"/><text x="20" y="23" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="9" fill="#7A000F" font-weight="600">Rx</text></svg>
+                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
+                                        <!-- Rx bottle -->
+                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                                            <rect x="13" y="10" width="14" height="4" rx="1"/>
+                                            <path d="M14 14h12v15a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1V14Z"/>
+                                            <path d="M17 21h6"/>
+                                            <path d="M20 18v6"/>
+                                        </g>
+                                    </svg>
                                 </div>
                                 <div class="mega-pcard-body">
                                     <div class="mega-pcard-title">Minor Ailments</div>
@@ -8164,7 +8209,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                                 </a>
                                 <a class="mega-mcard" onclick="go('weight-loss')">
                                     <div class="mega-mcard-thumb">
-                                        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#F5EFE3"/><g transform="translate(18 20)"><rect x="-3" y="-11" width="6" height="18" rx="1.5" fill="#FFFFFF" stroke="#A89A82" stroke-width="0.5"/><rect x="-4" y="-12" width="8" height="5" rx="1.5" fill="#3380C8"/><rect x="-1.2" y="7" width="2.4" height="5" fill="#888"/></g></svg>
+                                        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#F5EFE3"/><g transform="translate(18 20)"><rect x="-3" y="-11" width="6" height="18" rx="1.5" fill="#FFFFFF" stroke="#A89A82" stroke-width="0.5"/><rect x="-4" y="-12" width="8" height="5" rx="1.5" fill="#B00112"/><rect x="-1.2" y="7" width="2.4" height="5" fill="#888"/></g></svg>
                                     </div>
                                     <div>
                                         <div class="mega-mcard-name">Ozempic</div>
@@ -8182,7 +8227,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                                 </a>
                                 <a class="mega-mcard" onclick="go('ed')">
                                     <div class="mega-mcard-thumb">
-                                        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#F5EFE3"/><path d="M 9,16 L 12,12 L 24,12 L 27,16 L 24,20 L 12,20 Z" fill="#2D6FBA"/></svg>
+                                        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#F5EFE3"/><path d="M 9,16 L 12,12 L 24,12 L 27,16 L 24,20 L 12,20 Z" fill="#B00112"/></svg>
                                     </div>
                                     <div>
                                         <div class="mega-mcard-name">Viagra</div>
@@ -8278,7 +8323,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
             </li>
 
             <li><span class="nav-link" onclick="go('pharmacy')">Pharmacy</span></li>
-            <li><span class="nav-link" onclick="go('about')">About &amp; Process</span></li>
+            <li><span class="nav-link" onclick="go('about')">About Us</span></li>
         </ul>
 
         <button class="nav-cta" onclick="goToServices()">
@@ -8299,7 +8344,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
     <a onclick="go('hair-loss')">Hair Loss</a>
     <a href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">Minor Ailments</a>
     <a onclick="go('pharmacy')">Online Pharmacy</a>
-    <a onclick="go('about')">About &amp; Process</a>
+    <a onclick="go('about')">About Us</a>
     <a onclick="go('contact')">Contact</a>
     <a class="m-cta" onclick="goToServices()">Explore Treatments &rarr;</a>
 </aside>
@@ -8493,31 +8538,35 @@ a.footer-contact-row:hover { color: #FFFFFF; }
     <div class="rumini-quickpick reveal d1" role="navigation" aria-label="Quick treatment picker">
       <a class="rumini-chip" href="#card-weight-loss">
         <span class="rumini-chip-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4z"/><path d="m18 14 3 3-3 3M6 14l-3 3 3 3"/></svg>
+          <!-- Scale / weight icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M5 21h14"/><path d="M8 21V10h8v11"/><path d="M3 10h18l-2-4H5l-2 4z"/><path d="M8 14h8"/></svg>
         </span>
         <span>Weight Loss</span>
-        <span class="rumini-chip-tag">Free visit</span>
+        <span class="rumini-chip-tag">Physician</span>
       </a>
       <a class="rumini-chip" href="#card-ed">
         <span class="rumini-chip-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <!-- Capsule pill icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
         </span>
         <span>Erectile Dysfunction</span>
-        <span class="rumini-chip-tag">Free visit</span>
+        <span class="rumini-chip-tag">Physician</span>
       </a>
       <a class="rumini-chip" href="#card-hair-loss">
         <span class="rumini-chip-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><circle cx="12" cy="8" r="5"/><path d="M9 4c1-2 5-2 6 0M7 6c-1-2 0-4 2-4M17 6c1-2 0-4-2-4"/></svg>
+          <!-- Hair strands icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V10"/><path d="M10 22V6"/><path d="M14 22V4"/><path d="M18 22V8"/><path d="M4 22h16"/></svg>
         </span>
         <span>Hair Loss</span>
-        <span class="rumini-chip-tag">Free visit</span>
+        <span class="rumini-chip-tag">Physician</span>
       </a>
       <a class="rumini-chip" href="#card-minor">
         <span class="rumini-chip-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <!-- Rx prescription bottle icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="4" rx="1"/><path d="M6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/><path d="M10 12h4"/><path d="M12 10v4"/></svg>
         </span>
         <span>Minor Ailments</span>
-        <span class="rumini-chip-tag">No doctor</span>
+        <span class="rumini-chip-tag">Pharmacist</span>
       </a>
     </div>
 
@@ -8532,19 +8581,59 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         aria-label="Start a free weight loss assessment for GLP-1 medication in Ontario"
         data-tilt
       >
-        <!-- Replace image src with your final asset: /assets/weight-loss-card.jpg -->
-        <img
-          src="https://images.unsplash.com/photo-1632053002928-1919343f3f9e?auto=format&fit=crop&w=1400&q=80"
-          alt="Weight loss treatment with GLP-1 medication for Ontario patients"
-          loading="lazy"
-        />
-        <div class="rumini-card-overlay"></div>
-        <div class="rumini-card-content">
-          <div class="rumini-card-top">
+        <div class="pq-tile">
             <span class="rumini-card-kicker">Weight management</span>
-            <span class="rumini-card-badge">Generic Semaglutide &mdash; <em>50% off</em></span>
-          </div>
-          <div class="rumini-card-bottom">
+            <span class="rumini-card-badge"><em>50%</em> off</span>
+            <svg class="pq-tile-illust" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="GLP-1 Injection Pen">
+                <defs>
+                    <linearGradient id="wlBg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F2E8D2"/><stop offset="100%" stop-color="#D8C19A"/></linearGradient>
+                    <linearGradient id="penBody" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E8E0CC"/><stop offset="40%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C9BCA0"/></linearGradient>
+                    <linearGradient id="penCap" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5A000B"/><stop offset="50%" stop-color="#B00112"/><stop offset="100%" stop-color="#5A000B"/></linearGradient>
+                </defs>
+                <rect width="600" height="450" fill="url(#wlBg)"/>
+                <circle cx="80" cy="80" r="70" fill="#FFFFFF" fill-opacity="0.20"/>
+                <circle cx="520" cy="380" r="100" fill="#FFFFFF" fill-opacity="0.14"/>
+                <circle cx="140" cy="380" r="9" fill="#7A000F" fill-opacity="0.3"/>
+                <circle cx="480" cy="110" r="7" fill="#7A000F" fill-opacity="0.35"/>
+                <!-- Floating injection pen (centerpiece) -->
+                <g transform="translate(300, 240) scale(1.55)">
+                  <g class="pq-anim-float">
+                    <!-- Shadow -->
+                    <ellipse cx="0" cy="180" rx="36" ry="6" fill="#000000" fill-opacity="0.16"/>
+                    <!-- Needle tip -->
+                    <rect x="-2" y="155" width="4" height="22" fill="#888"/>
+                    <rect x="-4" y="148" width="8" height="10" fill="#666"/>
+                    <!-- Clear needle base -->
+                    <rect x="-14" y="138" width="28" height="14" rx="2" fill="#F5F5F5" fill-opacity="0.75"/>
+                    <!-- Dose dial cylinder -->
+                    <rect x="-24" y="80" width="48" height="58" rx="3" fill="url(#penBody)" stroke="#A89A82" stroke-width="0.5"/>
+                    <!-- Dose window -->
+                    <rect x="-13" y="100" width="26" height="14" rx="2" fill="#1A1A1A"/>
+                    <text x="0" y="111" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" fill="#FFFFFF" font-weight="700">2.4</text>
+                    <!-- Upper cartridge area -->
+                    <rect x="-22" y="15" width="44" height="60" rx="3" fill="url(#penBody)" stroke="#A89A82" stroke-width="0.5"/>
+                    <!-- Brand label -->
+                    <rect x="-20" y="22" width="40" height="22" fill="#7A000F"/>
+                    <text x="0" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" fill="#FFFFFF" font-weight="700">GLP-1</text>
+                    <text x="0" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.5" fill="#EAE0D3" letter-spacing="0.5">RUMINI</text>
+                    <!-- Cap -->
+                    <rect x="-23" y="-85" width="46" height="100" rx="6" fill="url(#penCap)"/>
+                    <rect x="-20" y="-82" width="6" height="94" rx="2" fill="#FFFFFF" fill-opacity="0.28"/>
+                    <rect x="14" y="-72" width="3" height="55" rx="1" fill="#3A0008"/>
+                    <!-- Medication drop animation -->
+                    <ellipse cx="0" cy="182" rx="2.5" ry="3.5" fill="#B00112" class="pq-anim-drop"/>
+                  </g>
+                </g>
+                <!-- Sparkles -->
+                <g class="pq-anim-sparkle">
+                    <path d="M 110,160 L 112,165 L 117,167 L 112,169 L 110,174 L 108,169 L 103,167 L 108,165 Z" fill="#FFFFFF" opacity="0.85"/>
+                </g>
+                <g class="pq-anim-sparkle" style="animation-delay: 0.7s;">
+                    <circle cx="465" cy="220" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+                </g>
+            </svg>
+        </div>
+        <div class="rumini-card-content">
             <h3>Weight Loss</h3>
             <p>GLP-1 weight loss with Ozempic&reg;, Wegovy&reg; and generic semaglutide. Lose up to 15% body weight.*</p>
             <ul class="rumini-card-trust">
@@ -8555,7 +8644,6 @@ a.footer-contact-row:hover { color: #FFFFFF; }
               Start free assessment
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
-          </div>
         </div>
       </a>
 
@@ -8567,19 +8655,44 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         aria-label="Start a free erectile dysfunction assessment for Viagra, Cialis or Levitra in Ontario"
         data-tilt
       >
-        <!-- Replace image src with your final asset: /assets/ed-card.jpg -->
-        <img
-          src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=1400&q=80"
-          alt="Erectile dysfunction treatment online in Ontario — discreet care for ED"
-          loading="lazy"
-        />
-        <div class="rumini-card-overlay"></div>
-        <div class="rumini-card-content">
-          <div class="rumini-card-top">
+        <div class="pq-tile">
             <span class="rumini-card-kicker">Sexual health</span>
-            <span class="rumini-card-badge">From <em>$4.95</em> / tablet</span>
-          </div>
-          <div class="rumini-card-bottom">
+            <span class="rumini-card-badge">From <em>$4.95</em>/tablet</span>
+            <svg class="pq-tile-illust" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="ED treatment lozenge">
+                <defs>
+                    <linearGradient id="edBg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F5E8D8"/><stop offset="100%" stop-color="#D9C09C"/></linearGradient>
+                    <linearGradient id="edPill" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#D8323E"/><stop offset="50%" stop-color="#B00112"/><stop offset="100%" stop-color="#7A000F"/></linearGradient>
+                    <radialGradient id="edHl" cx="32%" cy="28%" r="45%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="600" height="450" fill="url(#edBg)"/>
+                <circle cx="80" cy="80" r="70" fill="#FFFFFF" fill-opacity="0.20"/>
+                <circle cx="520" cy="380" r="100" fill="#FFFFFF" fill-opacity="0.14"/>
+                <circle cx="140" cy="380" r="9" fill="#7A000F" fill-opacity="0.30"/>
+                <circle cx="480" cy="110" r="7" fill="#7A000F" fill-opacity="0.35"/>
+                <!-- Centered lozenge pill (animated float) -->
+                <g transform="translate(300, 225)" class="pq-anim-float">
+                    <!-- Shadow -->
+                    <ellipse cx="0" cy="86" rx="120" ry="14" fill="#000000" fill-opacity="0.22"/>
+                    <!-- Lozenge body -->
+                    <rect x="-115" y="-50" width="230" height="100" rx="50" fill="url(#edPill)"/>
+                    <!-- Highlight -->
+                    <rect x="-115" y="-50" width="230" height="100" rx="50" fill="url(#edHl)"/>
+                    <!-- Score line down the middle -->
+                    <line x1="0" y1="-42" x2="0" y2="42" stroke="#3A0008" stroke-width="1.4" opacity="0.42"/>
+                    <!-- Imprints (subtle, embossed feel) -->
+                    <text x="-58" y="6" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#3A0008" font-weight="700" opacity="0.5">100</text>
+                    <text x="58" y="6" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#3A0008" font-weight="700" opacity="0.5">mg</text>
+                    <!-- Sparkles -->
+                    <g class="pq-anim-sparkle">
+                        <path d="M -78,-30 L -76,-24 L -70,-22 L -76,-20 L -78,-14 L -80,-20 L -86,-22 L -80,-24 Z" fill="#FFFFFF" opacity="0.9"/>
+                    </g>
+                    <g class="pq-anim-sparkle" style="animation-delay: 0.7s;">
+                        <circle cx="72" cy="28" r="2.5" fill="#FFFFFF" opacity="0.85"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <div class="rumini-card-content">
             <h3>Erectile Dysfunction</h3>
             <p>Discreet ED treatment with Viagra&reg;, Cialis&reg; and Levitra&reg;. Private online assessment.</p>
             <ul class="rumini-card-trust">
@@ -8590,7 +8703,6 @@ a.footer-contact-row:hover { color: #FFFFFF; }
               Start free assessment
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
-          </div>
         </div>
       </a>
 
@@ -8602,19 +8714,58 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         aria-label="Start a free hair loss assessment for Finasteride and Minoxidil in Ontario"
         data-tilt
       >
-        <!-- Replace image src with your final asset: /assets/hair-loss-card.jpg -->
-        <img
-          src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=1400&q=80"
-          alt="Hair loss treatment for men in Ontario — Finasteride and Minoxidil prescriptions"
-          loading="lazy"
-        />
-        <div class="rumini-card-overlay"></div>
-        <div class="rumini-card-content">
-          <div class="rumini-card-top">
+        <div class="pq-tile">
             <span class="rumini-card-kicker">Hair regrowth</span>
             <span class="rumini-card-badge">Combo Rx</span>
-          </div>
-          <div class="rumini-card-bottom">
+            <svg class="pq-tile-illust" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Topical Hair Treatment Bottle">
+                <defs>
+                    <linearGradient id="hlBg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E8D6BD"/><stop offset="100%" stop-color="#B89B7A"/></linearGradient>
+                    <linearGradient id="bottleGlass" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2A1B0F"/><stop offset="50%" stop-color="#4A3220"/><stop offset="100%" stop-color="#2A1B0F"/></linearGradient>
+                    <linearGradient id="bottleLiquid" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C00C20" stop-opacity="0.85"/><stop offset="100%" stop-color="#5A000B"/></linearGradient>
+                    <linearGradient id="dropperBulb" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5A000B"/><stop offset="50%" stop-color="#B00112"/><stop offset="100%" stop-color="#5A000B"/></linearGradient>
+                </defs>
+                <rect width="600" height="450" fill="url(#hlBg)"/>
+                <circle cx="100" cy="100" r="70" fill="#FFFFFF" fill-opacity="0.20"/>
+                <circle cx="510" cy="380" r="100" fill="#FFFFFF" fill-opacity="0.14"/>
+                <circle cx="120" cy="370" r="6" fill="#7A000F" fill-opacity="0.3"/>
+                <circle cx="500" cy="160" r="8" fill="#7A000F" fill-opacity="0.25"/>
+                <!-- Bottle group (animated sway) -->
+                <g transform="translate(300, 240) scale(0.85)">
+                  <g class="pq-anim-sway">
+                    <!-- Shadow -->
+                    <ellipse cx="0" cy="180" rx="62" ry="9" fill="#000000" fill-opacity="0.20"/>
+                    <!-- Dropper bulb (rubber top) — smaller, neater -->
+                    <ellipse cx="0" cy="-152" rx="16" ry="11" fill="url(#dropperBulb)"/>
+                    <rect x="-11" y="-152" width="22" height="16" rx="2" fill="url(#dropperBulb)"/>
+                    <ellipse cx="-5" cy="-154" rx="4" ry="2" fill="#FFFFFF" fill-opacity="0.35"/>
+                    <!-- Dropper neck (going into bottle) -->
+                    <rect x="-10" y="-136" width="20" height="46" fill="#3A2818"/>
+                    <!-- Bottle neck / cap base -->
+                    <rect x="-26" y="-58" width="52" height="14" fill="#1A0E04"/>
+                    <!-- Bottle body — lighter amber/honey glass -->
+                    <path d="M -52,-44 L 52,-44 L 56,-32 L 56,150 Q 56,168 38,168 L -38,168 Q -56,168 -56,150 L -56,-32 Z" fill="url(#bottleGlass)"/>
+                    <!-- Liquid inside (lighter, less ominous) -->
+                    <path d="M -50,8 L 50,8 L 50,148 Q 50,160 36,160 L -36,160 Q -50,160 -50,148 Z" fill="url(#bottleLiquid)"/>
+                    <!-- Label on bottle -->
+                    <rect x="-42" y="32" width="84" height="86" rx="3" fill="#F5EFE3"/>
+                    <rect x="-42" y="32" width="84" height="20" fill="#7A000F"/>
+                    <text x="0" y="46" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="12" fill="#FFFFFF" font-weight="600">topical</text>
+                    <text x="0" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#1A0E04" font-weight="700" letter-spacing="0.5">MINOXIDIL</text>
+                    <text x="0" y="92" text-anchor="middle" font-family="Newsreader, serif" font-size="20" fill="#7A000F" font-weight="600">5%</text>
+                    <text x="0" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6" fill="#5C5447">SOLUTION · 60 mL</text>
+                    <!-- Bottle highlight (left side) -->
+                    <rect x="-50" y="-32" width="6" height="184" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
+                    <!-- Animated drop falling from dropper -->
+                    <ellipse cx="0" cy="-80" rx="3" ry="4" fill="#B00112" class="pq-anim-drop"/>
+                  </g>
+                </g>
+                <!-- Floating mini drops accent -->
+                <g class="pq-anim-drop" style="animation-delay: 0.8s;">
+                    <ellipse cx="430" cy="270" rx="2.5" ry="3.5" fill="#B00112" opacity="0.65"/>
+                </g>
+            </svg>
+        </div>
+        <div class="rumini-card-content">
             <h3>Hair Loss</h3>
             <p>Slow hair loss and regrow with Finasteride, Minoxidil and proven combination therapy.</p>
             <ul class="rumini-card-trust">
@@ -8625,7 +8776,6 @@ a.footer-contact-row:hover { color: #FFFFFF; }
               Start free assessment
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
-          </div>
         </div>
       </a>
 
@@ -8637,19 +8787,69 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         aria-label="Get pharmacist-prescribed treatment for acne, UTIs, cold sores and 20+ minor ailments in Ontario"
         data-tilt
       >
-        <!-- Replace image src with your final asset: /assets/minor-ailments-card.jpg -->
-        <img
-          src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1400&q=80"
-          alt="Pharmacist-prescribed treatment for minor ailments in Ontario — acne, UTIs, cold sores"
-          loading="lazy"
-        />
-        <div class="rumini-card-overlay"></div>
-        <div class="rumini-card-content">
-          <div class="rumini-card-top">
+        <div class="pq-tile">
             <span class="rumini-card-kicker">Pharmacist care</span>
             <span class="rumini-card-badge">No doctor visit</span>
-          </div>
-          <div class="rumini-card-bottom">
+            <svg class="pq-tile-illust" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Pharmacist Prescription Pad">
+                <defs>
+                    <linearGradient id="maBg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#EFE4CC"/><stop offset="100%" stop-color="#C9B392"/></linearGradient>
+                    <linearGradient id="padPaper" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F5EFE3"/></linearGradient>
+                </defs>
+                <rect width="600" height="450" fill="url(#maBg)"/>
+                <circle cx="100" cy="100" r="70" fill="#FFFFFF" fill-opacity="0.22"/>
+                <circle cx="510" cy="370" r="100" fill="#FFFFFF" fill-opacity="0.16"/>
+                <circle cx="510" cy="120" r="8" fill="#7A000F" fill-opacity="0.30"/>
+                <circle cx="100" cy="370" r="6" fill="#7A000F" fill-opacity="0.32"/>
+                <!-- Floating prescription pad (centerpiece) -->
+                <g transform="translate(300, 230) scale(0.82)">
+                  <g class="pq-anim-float-slow">
+                    <!-- Shadow -->
+                    <ellipse cx="0" cy="160" rx="100" ry="9" fill="#000000" fill-opacity="0.18"/>
+                    <!-- Paper pad body -->
+                    <rect x="-105" y="-140" width="210" height="280" rx="6" fill="url(#padPaper)" stroke="#A89A82" stroke-width="0.8"/>
+                    <!-- Top red strip (clinical accent) -->
+                    <rect x="-105" y="-140" width="210" height="42" fill="#7A000F"/>
+                    <text x="0" y="-118" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="20" fill="#FFFFFF" font-weight="600">Rx</text>
+                    <text x="0" y="-103" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7" fill="#EAE0D3" letter-spacing="1.5">RUMINI PHARMACY · OCP #311091</text>
+                    <!-- Rx symbol big -->
+                    <text x="-78" y="-58" font-family="Newsreader, serif" font-style="italic" font-size="48" fill="#7A000F" font-weight="600">Rx</text>
+                    <!-- Lines mimicking prescription writing -->
+                    <g stroke="#A89A82" stroke-width="1.4" stroke-linecap="round">
+                        <line x1="-30" y1="-66" x2="80" y2="-66"/>
+                        <line x1="-30" y1="-52" x2="60" y2="-52"/>
+                        <line x1="-30" y1="-38" x2="75" y2="-38"/>
+                    </g>
+                    <!-- Checked condition list -->
+                    <g transform="translate(0, -8)">
+                        <line x1="-90" y1="0" x2="90" y2="0" stroke="#D8C8AA" stroke-width="0.8"/>
+                        <text x="-85" y="22" font-family="Poppins, sans-serif" font-size="11" fill="#15110A" font-weight="600">Conditions treated:</text>
+                        <g class="pq-anim-sparkle">
+                            <circle cx="-80" cy="40" r="6" fill="#B00112"/>
+                            <path d="M -83,40 l 2.5,2.5 l 5,-5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <text x="-66" y="44" font-family="Inter, sans-serif" font-size="11" fill="#2A2519" font-weight="500">Acne</text>
+                        <g class="pq-anim-sparkle" style="animation-delay: 0.3s;">
+                            <circle cx="-80" cy="60" r="6" fill="#B00112"/>
+                            <path d="M -83,60 l 2.5,2.5 l 5,-5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <text x="-66" y="64" font-family="Inter, sans-serif" font-size="11" fill="#2A2519" font-weight="500">UTI</text>
+                        <g class="pq-anim-sparkle" style="animation-delay: 0.6s;">
+                            <circle cx="-80" cy="80" r="6" fill="#B00112"/>
+                            <path d="M -83,80 l 2.5,2.5 l 5,-5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <text x="-66" y="84" font-family="Inter, sans-serif" font-size="11" fill="#2A2519" font-weight="500">Cold sores</text>
+                        <g class="pq-anim-sparkle" style="animation-delay: 0.9s;">
+                            <circle cx="-80" cy="100" r="6" fill="#B00112"/>
+                            <path d="M -83,100 l 2.5,2.5 l 5,-5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <text x="-66" y="104" font-family="Inter, sans-serif" font-size="11" fill="#2A2519" font-weight="500">Pink eye</text>
+                        <text x="-80" y="128" font-family="Inter, sans-serif" font-style="italic" font-size="10" fill="#5C5447">+ 16 more conditions</text>
+                    </g>
+                  </g>
+                </g>
+            </svg>
+        </div>
+        <div class="rumini-card-content">
             <h3>Minor Ailments</h3>
             <p>Pharmacist-prescribed care for acne, UTIs, cold sores, pink eye and 20+ conditions in Ontario.</p>
             <ul class="rumini-card-trust">
@@ -8660,7 +8860,6 @@ a.footer-contact-row:hover { color: #FFFFFF; }
               Start free assessment
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
-          </div>
         </div>
       </a>
 
@@ -11936,7 +12135,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                     <li><a onclick="go('ed')">Sexual Health</a></li>
                     <li><a onclick="go('hair-loss')">Hair Loss</a></li>
                     <li><a onclick="go('pharmacy')">Minor Ailments</a></li>
-                    <li><a onclick="go('about')">About &amp; Process</a></li>
+                    <li><a onclick="go('about')">About Us</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -11989,7 +12188,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
 <script>
 // ===== NAVIGATION =====
 function go(page) {
-    // How It Works has been merged into the About & Process page
+    // How It Works has been merged into the About Us page (process lives there)
     if (page === 'how-it-works') page = 'about';
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const t = document.getElementById('page-' + page);
