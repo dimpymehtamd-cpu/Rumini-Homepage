@@ -671,6 +671,176 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
 .mega-grid-tx { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
 .mega-grid-med { grid-template-columns: 2fr 1fr 1.1fr; }
 
+/* ============================================================
+   NEW PocketPills-inspired Treatments layout (mega-tx-layout)
+   Two zones: action tiles on left, chips + FAQ on right
+   ============================================================ */
+.mega-tx-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+}
+.mega-zone {
+    display: flex;
+    flex-direction: column;
+}
+.mega-zone-action {
+    background: #F5EFE3;
+    border-radius: 16px;
+    padding: 22px 24px 24px;
+    position: relative;
+}
+.mega-zone-h {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: #15110A;
+    margin: 4px 0 18px;
+}
+.mega-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.mega-action {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border: 1px solid rgba(21, 17, 10, 0.06);
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #15110A;
+    transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+.mega-action:hover {
+    transform: translateY(-2px);
+    border-color: rgba(176, 1, 18, 0.30);
+    box-shadow: 0 8px 18px rgba(122, 0, 15, 0.10);
+}
+.mega-action-ic {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: rgba(176, 1, 18, 0.10);
+    color: #B00112;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.22s var(--ease);
+}
+.mega-action-ic svg { width: 18px; height: 18px; }
+.mega-action:hover .mega-action-ic { background: #B00112; color: #FFFFFF; }
+.mega-zone-foot {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 0;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #15110A;
+    text-decoration: none;
+    border-bottom: 1.5px solid #15110A;
+    align-self: flex-start;
+    cursor: pointer;
+    transition: gap 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.mega-zone-foot:hover { gap: 11px; color: #B00112; border-color: #B00112; }
+.mega-zone-foot svg { width: 14px; height: 14px; }
+
+.mega-zone-info {
+    padding-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.mega-zone-block { display: flex; flex-direction: column; }
+.mega-zone-divider {
+    height: 1px;
+    background: rgba(21, 17, 10, 0.08);
+    margin: 4px 0;
+}
+.mega-chiprow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.mega-pillchip {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #F5EFE3;
+    border: 1px solid transparent;
+    color: #15110A;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.22s var(--ease);
+}
+.mega-pillchip:hover {
+    background: #FFFFFF;
+    border-color: rgba(176, 1, 18, 0.32);
+    color: #B00112;
+}
+.mega-zone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    border-bottom: 1.5px solid #15110A;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #15110A;
+    text-decoration: none;
+    align-self: flex-start;
+    cursor: pointer;
+    transition: gap 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.mega-zone-link:hover { gap: 10px; color: #B00112; border-color: #B00112; }
+.mega-zone-link svg { width: 13px; height: 13px; }
+.mega-faqs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.mega-faqs a {
+    display: block;
+    padding: 6px 0;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #2A2519;
+    text-decoration: none;
+    transition: color 0.2s var(--ease), padding-left 0.2s var(--ease);
+    cursor: pointer;
+    letter-spacing: -0.005em;
+}
+.mega-faqs a:hover { color: #B00112; padding-left: 4px; }
+
+@media (max-width: 980px) {
+    .mega-tx-layout { grid-template-columns: 1fr; gap: 20px; }
+    .mega-actions { grid-template-columns: 1fr; }
+}
+
 .mega-col {
     display: flex;
     flex-direction: column;
@@ -2919,25 +3089,40 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
 /* ---------- Hover states ---------- */
 .rumini-treatment-card:hover,
 .rumini-treatment-card:focus-visible {
-    transform: translateY(-6px);
+    transform: translateY(-10px);
     box-shadow:
-        0 1px 0 rgba(21, 17, 10, 0.06),
-        0 24px 48px rgba(21, 17, 10, 0.12),
-        0 8px 18px rgba(21, 17, 10, 0.08);
-    border-color: rgba(21, 17, 10, 0.1);
+        0 1px 0 rgba(176, 1, 18, 0.10),
+        0 32px 64px rgba(122, 0, 15, 0.18),
+        0 12px 24px rgba(21, 17, 10, 0.10);
+    border-color: rgba(176, 1, 18, 0.18);
+}
+.rumini-treatment-card:hover .pq-tile-illust,
+.rumini-treatment-card:focus-visible .pq-tile-illust {
+    transform: scale(1.06);
 }
 .rumini-treatment-card:hover .rumini-card-cta,
 .rumini-treatment-card:focus-visible .rumini-card-cta {
     background: #B00112;
+    padding-left: 22px;
+    padding-right: 22px;
+    box-shadow: 0 8px 22px rgba(176, 1, 18, 0.32);
 }
 .rumini-treatment-card:hover .rumini-card-cta svg,
 .rumini-treatment-card:focus-visible .rumini-card-cta svg {
-    transform: translateX(4px);
+    transform: translateX(6px);
+}
+.rumini-treatment-card:hover .rumini-card-badge,
+.rumini-treatment-card:focus-visible .rumini-card-badge {
+    transform: scale(1.06);
+    box-shadow: 0 8px 18px rgba(176, 1, 18, 0.42);
 }
 .rumini-treatment-card:focus-visible {
     outline: 3px solid rgba(176, 1, 18, 0.45);
     outline-offset: 4px;
 }
+
+/* Badge transition wrapper */
+.rumini-card-badge { transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease); transform-origin: right top; }
 
 /* Subtle shine sweep over the illustration tile only */
 .pq-tile::after {
@@ -4596,6 +4781,199 @@ html.js-on .reveal-right.visible { opacity: 1; transform: translateX(0); }
 }
 @media (max-width: 560px) {
     .procflow { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   WHY RUMINI — redesigned section, asymmetric grid
+   Feat card spans 2 rows; 5 supporting cards in 3+2 column flow
+   ============================================================ */
+.whyrum-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 16px;
+}
+.whyrum-card {
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.42s var(--ease-spring), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.whyrum-card::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at top right, rgba(176, 1, 18, 0.10), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+    pointer-events: none;
+}
+.whyrum-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(176, 1, 18, 0.22);
+    box-shadow: 0 18px 36px rgba(122, 0, 15, 0.10), 0 4px 10px rgba(21, 17, 10, 0.04);
+}
+.whyrum-card:hover::before { opacity: 1; }
+
+/* Icon medallion for supporting cards */
+.whyrum-card-ic {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(176, 1, 18, 0.08), rgba(176, 1, 18, 0.04));
+    color: #B00112;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    transition: background 0.35s var(--ease), transform 0.42s var(--ease-spring);
+}
+.whyrum-card-ic svg { width: 26px; height: 26px; }
+.whyrum-card:hover .whyrum-card-ic {
+    background: linear-gradient(135deg, #B00112, #7A000F);
+    color: #FFFFFF;
+    transform: rotate(-4deg) scale(1.06);
+}
+.whyrum-card-h {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    color: var(--text-bright);
+    margin: 0 0 10px;
+}
+.whyrum-card-p {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-dim);
+    margin: 0;
+}
+.whyrum-card-p strong { color: var(--text-bright); font-weight: 600; }
+
+/* Featured card spans 2 rows on the left */
+.whyrum-card-feat {
+    grid-row: span 2;
+    padding: 0;
+    background: var(--white);
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+}
+.whyrum-card-feat:hover {
+    transform: translateY(-4px);
+    border-color: rgba(176, 1, 18, 0.30);
+}
+.whyrum-card-feat::before { display: none; }
+.whyrum-card-art {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+}
+.whyrum-card-art svg {
+    width: 100%; height: 100%;
+    display: block;
+    transition: transform 0.6s var(--ease-spring);
+}
+.whyrum-card-feat:hover .whyrum-card-art svg {
+    transform: scale(1.04);
+}
+.whyrum-card-body {
+    padding: 26px 28px 28px;
+    display: flex;
+    flex-direction: column;
+}
+.whyrum-card-label {
+    font-family: 'Poppins', var(--sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+}
+.whyrum-card-title {
+    font-family: var(--serif);
+    font-size: clamp(26px, 2.4vw, 32px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--text-bright);
+    margin: 0 0 14px;
+}
+.whyrum-card-title em {
+    font-style: italic;
+    color: var(--red);
+    font-weight: 500;
+}
+.whyrum-card-text {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0 0 18px;
+}
+.whyrum-card-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+.whyrum-card-points li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Poppins', var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.002em;
+}
+.whyrum-card-points li svg {
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+    color: #FFFFFF;
+    background: #B00112;
+    border-radius: 50%;
+    padding: 2px;
+}
+
+/* Tablet */
+@media (max-width: 980px) {
+    .whyrum-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .whyrum-card-feat {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+    .whyrum-card-feat .whyrum-card-art {
+        aspect-ratio: 21 / 9;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .whyrum-grid { grid-template-columns: 1fr; }
+    .whyrum-card-feat { grid-column: span 1; }
+    .whyrum-card { padding: 24px; }
+    .whyrum-card-body { padding: 22px; }
+    .whyrum-card-feat .whyrum-card-art { aspect-ratio: 4 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whyrum-card, .whyrum-card-ic, .whyrum-card-art svg {
+        transition: none !important;
+    }
+    .whyrum-card:hover { transform: none; }
+    .whyrum-card:hover .whyrum-card-ic { transform: none; }
 }
 
 /* ============================================================
@@ -8064,112 +8442,71 @@ a.footer-contact-row:hover { color: #FFFFFF; }
             <li class="nav-drop">
                 <span class="nav-link has-caret">Treatments</span>
                 <div class="mega-panel mega-treatments">
-                    <div class="mega-grid mega-grid-tx">
-                        <!-- Col 1: Popular treatments with image cards -->
-                        <div class="mega-col mega-col-popular">
-                            <div class="mega-label">Popular Treatments</div>
-                            <a class="mega-pcard" onclick="go('weight-loss')">
-                                <div class="mega-pcard-thumb mega-pthumb-weight">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
-                                        <!-- Balance scale -->
-                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                                            <path d="M20 11v3"/>
-                                            <path d="M13 30h14"/>
-                                            <path d="M15 30V18h10v12"/>
-                                            <path d="M11 18h18l-2-3.5H13L11 18z"/>
-                                            <path d="M15 22h10"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                                <div class="mega-pcard-body">
-                                    <div class="mega-pcard-title">Weight Loss</div>
-                                    <div class="mega-pcard-desc">Lose weight with GLP-1</div>
-                                </div>
-                            </a>
-                            <a class="mega-pcard" onclick="go('ed')">
-                                <div class="mega-pcard-thumb mega-pthumb-sexual">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
-                                        <!-- Capsule pill -->
-                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                                            <path d="M16 28 28 16a4.5 4.5 0 0 0-6.4-6.4L9.6 21.6a4.5 4.5 0 0 0 6.4 6.4Z"/>
-                                            <path d="m14 14 6 6"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                                <div class="mega-pcard-body">
-                                    <div class="mega-pcard-title">Sexual Health</div>
-                                    <div class="mega-pcard-desc">Reclaim your confidence</div>
-                                </div>
-                            </a>
-                            <a class="mega-pcard" onclick="go('hair-loss')">
-                                <div class="mega-pcard-thumb mega-pthumb-hair">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
-                                        <!-- Hair strands -->
-                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                                            <path d="M13 30V18"/>
-                                            <path d="M17 30V14"/>
-                                            <path d="M21 30V11"/>
-                                            <path d="M25 30V16"/>
-                                            <path d="M11 30h18"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                                <div class="mega-pcard-body">
-                                    <div class="mega-pcard-title">Hair Loss</div>
-                                    <div class="mega-pcard-desc">Stop hair loss in its tracks</div>
-                                </div>
-                            </a>
-                            <a class="mega-pcard" href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">
-                                <div class="mega-pcard-thumb mega-pthumb-minor">
-                                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="20" cy="20" r="20" fill="#F5EFE3"/>
-                                        <!-- Rx bottle -->
-                                        <g stroke="#B00112" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                                            <rect x="13" y="10" width="14" height="4" rx="1"/>
-                                            <path d="M14 14h12v15a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1V14Z"/>
-                                            <path d="M17 21h6"/>
-                                            <path d="M20 18v6"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                                <div class="mega-pcard-body">
-                                    <div class="mega-pcard-title">Minor Ailments</div>
-                                    <div class="mega-pcard-desc">Quick care, no doctor visit</div>
-                                </div>
+                    <div class="mega-tx-layout">
+                        <!-- LEFT ZONE: GET PRESCRIBED ONLINE — action tiles -->
+                        <div class="mega-zone mega-zone-action">
+                            <div class="mega-label">Get Prescribed Online</div>
+                            <h3 class="mega-zone-h">What would you like<br>treatment for?</h3>
+                            <div class="mega-actions">
+                                <a class="mega-action" onclick="go('weight-loss')">
+                                    <div class="mega-action-ic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5 21h14"/><path d="M8 21V10h8v11"/><path d="M3 10h18l-2-4H5l-2 4z"/><path d="M8 14h8"/></svg>
+                                    </div>
+                                    <span>Lose weight</span>
+                                </a>
+                                <a class="mega-action" onclick="go('ed')">
+                                    <div class="mega-action-ic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+                                    </div>
+                                    <span>Sexual health</span>
+                                </a>
+                                <a class="mega-action" onclick="go('hair-loss')">
+                                    <div class="mega-action-ic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V10"/><path d="M10 22V6"/><path d="M14 22V4"/><path d="M18 22V8"/><path d="M4 22h16"/></svg>
+                                    </div>
+                                    <span>Reverse hair loss</span>
+                                </a>
+                                <a class="mega-action" href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">
+                                    <div class="mega-action-ic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="4" rx="1"/><path d="M6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/><path d="M10 12h4"/><path d="M12 10v4"/></svg>
+                                    </div>
+                                    <span>Minor ailments</span>
+                                </a>
+                            </div>
+                            <a class="mega-zone-foot" onclick="go('home'); scrollToId('choose-care-path')">
+                                Start free assessment
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </a>
                         </div>
 
-                        <!-- Col 2: Weight & Wellness -->
-                        <div class="mega-col">
-                            <div class="mega-label">Weight &amp; Wellness</div>
-                            <ul class="mega-list">
-                                <li><a onclick="go('weight-loss')">Weight Loss</a></li>
-                                <li><a onclick="go('weight-loss')">Generic Semaglutide <span class="mega-new">NEW</span></a></li>
-                                <li><a onclick="go('weight-loss')">Smoking Cessation</a></li>
-                            </ul>
-                        </div>
+                        <!-- RIGHT ZONE: split into chips on top, FAQ on bottom -->
+                        <div class="mega-zone mega-zone-info">
+                            <div class="mega-zone-block">
+                                <div class="mega-label">Virtual Care</div>
+                                <div class="mega-chiprow">
+                                    <a class="mega-pillchip" onclick="go('weight-loss')">Weight Loss</a>
+                                    <a class="mega-pillchip" onclick="go('ed')">Erectile Dysfunction</a>
+                                    <a class="mega-pillchip" onclick="go('hair-loss')">Hair Loss</a>
+                                    <a class="mega-pillchip" href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">Acne</a>
+                                    <a class="mega-pillchip" href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">UTI</a>
+                                    <a class="mega-pillchip" href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">Cold Sores</a>
+                                    <a class="mega-pillchip" onclick="go('ed')">Premature Ejaculation</a>
+                                </div>
+                                <a class="mega-zone-link" onclick="go('home'); scrollToId('choose-care-path')">See all treatments <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                            </div>
 
-                        <!-- Col 3: Sexual Health -->
-                        <div class="mega-col">
-                            <div class="mega-label">Sexual Health</div>
-                            <ul class="mega-list">
-                                <li><a onclick="go('ed')">Erectile Dysfunction</a></li>
-                                <li><a onclick="go('ed')">Premature Ejaculation</a></li>
-                                <li><a onclick="go('ed')">Cold Sores</a></li>
-                            </ul>
-                        </div>
+                            <div class="mega-zone-divider"></div>
 
-                        <!-- Col 4: Skin & Hair -->
-                        <div class="mega-col">
-                            <div class="mega-label">Skin &amp; Hair</div>
-                            <ul class="mega-list">
-                                <li><a onclick="go('hair-loss')">Hair Loss</a></li>
-                                <li><a href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">Acne</a></li>
-                                <li><a href="https://forms.zohopublic.ca/rumini1/form/MinorAilmentsAcne/formperma/uCxU1aH56fSg6VRAprrq0aOlw1e-1Hiww3mG1a9zE_A" target="_blank" rel="noopener">Rosacea</a></li>
-                            </ul>
+                            <div class="mega-zone-block">
+                                <div class="mega-label">Frequently Asked</div>
+                                <ul class="mega-faqs">
+                                    <li><a onclick="go('home'); scrollToId('faq')">Can I get a prescription online?</a></li>
+                                    <li><a onclick="go('home'); scrollToId('faq')">How do I qualify for treatment?</a></li>
+                                    <li><a onclick="go('home'); scrollToId('faq')">How much does it cost?</a></li>
+                                    <li><a onclick="go('home'); scrollToId('faq')">Is delivery free across Ontario?</a></li>
+                                </ul>
+                                <a class="mega-zone-link" onclick="go('home'); scrollToId('faq')">See all FAQs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                            </div>
                         </div>
                     </div>
 
@@ -8178,11 +8515,11 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="M11.5 2.6a2 2 0 0 1 2.83 0l8.07 8.07a2 2 0 0 1 0 2.83l-8.07 8.07a2 2 0 0 1-2.83 0l-8.07-8.07a2 2 0 0 1 0-2.83Z"/></svg>
                         </div>
                         <div class="mega-banner-text">
-                            <div class="mega-banner-title">The price of Semaglutide has dropped by more than 50%</div>
-                            <div class="mega-banner-sub">Generic semaglutide is now available through Rumini.</div>
+                            <div class="mega-banner-title">Generic Semaglutide is here &mdash; up to 50% less</div>
+                            <div class="mega-banner-sub">The same GLP-1 medication as Ozempic&reg; and Wegovy&reg;, now available through Rumini.</div>
                         </div>
                         <a class="mega-banner-cta" href="https://zfrmz.ca/6zUv8FcW8JXEaEjkuLpH" target="_blank" rel="noopener">
-                            Learn more
+                            Get started
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
@@ -8590,11 +8927,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                     <linearGradient id="penBody" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E8E0CC"/><stop offset="40%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C9BCA0"/></linearGradient>
                     <linearGradient id="penCap" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5A000B"/><stop offset="50%" stop-color="#B00112"/><stop offset="100%" stop-color="#5A000B"/></linearGradient>
                 </defs>
-                <rect width="600" height="450" fill="url(#wlBg)"/>
-                <circle cx="80" cy="80" r="70" fill="#FFFFFF" fill-opacity="0.20"/>
-                <circle cx="520" cy="380" r="100" fill="#FFFFFF" fill-opacity="0.14"/>
-                <circle cx="140" cy="380" r="9" fill="#7A000F" fill-opacity="0.3"/>
-                <circle cx="480" cy="110" r="7" fill="#7A000F" fill-opacity="0.35"/>
+                <rect width="600" height="450" fill="#EAE0D3"/>
                 <!-- Floating injection pen (centerpiece) -->
                 <g transform="translate(300, 240) scale(1.55)">
                   <g class="pq-anim-float">
@@ -8635,13 +8968,13 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         </div>
         <div class="rumini-card-content">
             <h3>Weight Loss</h3>
-            <p>GLP-1 weight loss with Ozempic&reg;, Wegovy&reg; and generic semaglutide. Lose up to 15% body weight.*</p>
+            <p>Lose up to 15% body weight with GLP-1 medications &mdash; Ozempic&reg;, Wegovy&reg; and generic semaglutide, 50% less.*</p>
             <ul class="rumini-card-trust">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Physician-reviewed</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Free Ontario delivery</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Reviewed by Canadian physicians</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Free discreet Ontario delivery</li>
             </ul>
             <span class="rumini-card-cta">
-              Start free assessment
+              Get started for $0
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
         </div>
@@ -8664,11 +8997,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                     <linearGradient id="edPill" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#D8323E"/><stop offset="50%" stop-color="#B00112"/><stop offset="100%" stop-color="#7A000F"/></linearGradient>
                     <radialGradient id="edHl" cx="32%" cy="28%" r="45%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
                 </defs>
-                <rect width="600" height="450" fill="url(#edBg)"/>
-                <circle cx="80" cy="80" r="70" fill="#FFFFFF" fill-opacity="0.20"/>
-                <circle cx="520" cy="380" r="100" fill="#FFFFFF" fill-opacity="0.14"/>
-                <circle cx="140" cy="380" r="9" fill="#7A000F" fill-opacity="0.30"/>
-                <circle cx="480" cy="110" r="7" fill="#7A000F" fill-opacity="0.35"/>
+                <rect width="600" height="450" fill="#EAE0D3"/>
                 <!-- Centered lozenge pill (animated float) -->
                 <g transform="translate(300, 225)" class="pq-anim-float">
                     <!-- Shadow -->
@@ -8694,13 +9023,13 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         </div>
         <div class="rumini-card-content">
             <h3>Erectile Dysfunction</h3>
-            <p>Discreet ED treatment with Viagra&reg;, Cialis&reg; and Levitra&reg;. Private online assessment.</p>
+            <p>Discreet online ED treatment with Viagra&reg;, Cialis&reg; or Levitra&reg;. No clinic visit, no awkward conversations.</p>
             <ul class="rumini-card-trust">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 100% confidential</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Brand &amp; generic</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 100% private, unmarked packaging</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Brand &amp; generic, from $4.95</li>
             </ul>
             <span class="rumini-card-cta">
-              Start free assessment
+              Confidential assessment
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
         </div>
@@ -8724,11 +9053,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                     <linearGradient id="bottleLiquid" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C00C20" stop-opacity="0.85"/><stop offset="100%" stop-color="#5A000B"/></linearGradient>
                     <linearGradient id="dropperBulb" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5A000B"/><stop offset="50%" stop-color="#B00112"/><stop offset="100%" stop-color="#5A000B"/></linearGradient>
                 </defs>
-                <rect width="600" height="450" fill="url(#hlBg)"/>
-                <circle cx="100" cy="100" r="70" fill="#FFFFFF" fill-opacity="0.20"/>
-                <circle cx="510" cy="380" r="100" fill="#FFFFFF" fill-opacity="0.14"/>
-                <circle cx="120" cy="370" r="6" fill="#7A000F" fill-opacity="0.3"/>
-                <circle cx="500" cy="160" r="8" fill="#7A000F" fill-opacity="0.25"/>
+                <rect width="600" height="450" fill="#EAE0D3"/>
                 <!-- Bottle group (animated sway) -->
                 <g transform="translate(300, 240) scale(0.85)">
                   <g class="pq-anim-sway">
@@ -8767,13 +9092,13 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         </div>
         <div class="rumini-card-content">
             <h3>Hair Loss</h3>
-            <p>Slow hair loss and regrow with Finasteride, Minoxidil and proven combination therapy.</p>
+            <p>Stop hair loss and regrow thicker hair with clinically proven Finasteride and Minoxidil, prescribed online.</p>
             <ul class="rumini-card-trust">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Clinically proven</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom dosing</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> See visible results in 3&ndash;6 months</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Personalized dose, no commitment</li>
             </ul>
             <span class="rumini-card-cta">
-              Start free assessment
+              Start regrowth plan
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
         </div>
@@ -8795,11 +9120,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
                     <linearGradient id="maBg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#EFE4CC"/><stop offset="100%" stop-color="#C9B392"/></linearGradient>
                     <linearGradient id="padPaper" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F5EFE3"/></linearGradient>
                 </defs>
-                <rect width="600" height="450" fill="url(#maBg)"/>
-                <circle cx="100" cy="100" r="70" fill="#FFFFFF" fill-opacity="0.22"/>
-                <circle cx="510" cy="370" r="100" fill="#FFFFFF" fill-opacity="0.16"/>
-                <circle cx="510" cy="120" r="8" fill="#7A000F" fill-opacity="0.30"/>
-                <circle cx="100" cy="370" r="6" fill="#7A000F" fill-opacity="0.32"/>
+                <rect width="600" height="450" fill="#EAE0D3"/>
                 <!-- Floating prescription pad (centerpiece) -->
                 <g transform="translate(300, 230) scale(0.82)">
                   <g class="pq-anim-float-slow">
@@ -8851,13 +9172,13 @@ a.footer-contact-row:hover { color: #FFFFFF; }
         </div>
         <div class="rumini-card-content">
             <h3>Minor Ailments</h3>
-            <p>Pharmacist-prescribed care for acne, UTIs, cold sores, pink eye and 20+ conditions in Ontario.</p>
+            <p>Pharmacist-prescribed treatment for acne, UTIs, cold sores, pink eye and 20+ conditions &mdash; no doctor needed.</p>
             <ul class="rumini-card-trust">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Same-day Rx</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Insurance billed</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Same-day Rx, OHIP covers it</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> We bill insurance directly</li>
             </ul>
             <span class="rumini-card-cta">
-              Start free assessment
+              Skip the doctor visit
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
         </div>
@@ -9236,36 +9557,6 @@ a.footer-contact-row:hover { color: #FFFFFF; }
     </div>
 </section>
 
-<!-- OCP CREDENTIAL -->
-<section class="bg-void">
-    <div class="container">
-        <div class="split">
-            <div class="reveal">
-                <span class="eyebrow">Verified Credentials</span>
-                <h2 class="h2" style="margin:20px 0 20px;">Independently <em>verified</em> by the OCP</h2>
-                <p class="lead">We're not a marketplace, a referral platform, or a middleman. Rumini Pharmacy Inc. is a licensed online pharmacy in good standing with the Ontario College of Pharmacists — a real address, a real license, real pharmacists behind every prescription.</p>
-                <a class="btn btn-line" style="margin-top:14px;" href="https://members.ocpinfo.com/pharmacy/profile?id=311091" target="_blank" rel="noopener">Verify on OCP Registry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            </div>
-            <div class="reveal rd2">
-                <div class="ocp-card">
-                    <div class="ocp-seal">
-                        <div class="ocp-seal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-                        <div class="ocp-seal-text">Ontario College of Pharmacists<b>Entitled to Operate</b></div>
-                    </div>
-                    <div class="ocp-rows">
-                        <div class="ocp-row"><span class="ocp-row-label">Pharmacy</span><span class="ocp-row-value">Rumini — Online Pharmacy</span></div>
-                        <div class="ocp-row"><span class="ocp-row-label">Accreditation No.</span><span class="ocp-row-value"><em>#311091</em></span></div>
-                        <div class="ocp-row"><span class="ocp-row-label">Corporation</span><span class="ocp-row-value">Rumini Pharmacy Inc.</span></div>
-                        <div class="ocp-row"><span class="ocp-row-label">Date Issued</span><span class="ocp-row-value">December 8, 2025</span></div>
-                        <div class="ocp-row"><span class="ocp-row-label">Class</span><span class="ocp-row-value">Online Pharmacy</span></div>
-                        <div class="ocp-row"><span class="ocp-row-label">Location</span><span class="ocp-row-value">Mississauga, ON · L5S 1V6</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- MARQUEE -->
 <div class="marquee">
     <div class="marquee-track">
@@ -9286,37 +9577,76 @@ a.footer-contact-row:hover { color: #FFFFFF; }
             <h2 class="h2">Care that respects your <em>time and privacy</em></h2>
             <p class="lead" style="margin:0 auto;">Every part of our service is built for privacy, clinical excellence, and the discretion you'd expect from a private practice.</p>
         </div>
-        <div class="feature-grid reveal">
-            <div class="feature">
-                <div class="feature-roman">I</div>
-                <h4 class="h4">Total Confidentiality</h4>
-                <p>Plain packaging, encrypted records, discreet billing. Your privacy is never shared and never sold.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-roman">II</div>
-                <h4 class="h4">Canadian-Licensed Doctors</h4>
-                <p>Every prescription reviewed and authorized by a licensed Canadian physician — never bots, never AI.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-roman">III</div>
-                <h4 class="h4">OCP-Accredited Pharmacy</h4>
-                <p>Genuine medications dispensed from our Ontario College of Pharmacists-accredited pharmacy, #311091.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-roman">IV</div>
-                <h4 class="h4">Transparent Pricing</h4>
-                <p>Your assessment is always free — you only pay for medication if prescribed. No subscriptions, no hidden fees, ever.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-roman">V</div>
-                <h4 class="h4">Free Discreet Shipping</h4>
-                <p>No shipping costs, no identifying labels. Plain packaging on every order, every time.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-roman">VI</div>
-                <h4 class="h4">Insurance Billed Directly</h4>
-                <p>We handle insurance paperwork when eligible — less hassle, less out-of-pocket cost for you.</p>
-            </div>
+
+        <div class="whyrum-grid reveal">
+            <!-- Featured / hero card -->
+            <article class="whyrum-card whyrum-card-feat">
+                <div class="whyrum-card-art" aria-hidden="true">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="whyrumFeatBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#B00112"/>
+                                <stop offset="100%" stop-color="#7A000F"/>
+                            </linearGradient>
+                            <radialGradient id="whyrumFeatGlow" cx="30%" cy="30%" r="60%">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="200" height="200" fill="url(#whyrumFeatBg)"/>
+                        <circle cx="60" cy="60" r="80" fill="url(#whyrumFeatGlow)"/>
+                        <g transform="translate(100 100)" stroke="#EAE0D3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <!-- Privacy/shield icon, larger -->
+                            <path d="M0 -45 L 28 -34 L 28 -2 C 28 18 12 36 0 42 C -12 36 -28 18 -28 -2 L -28 -34 Z"/>
+                            <path d="M -12 -2 L -3 8 L 14 -12"/>
+                        </g>
+                        <text x="100" y="172" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="600" letter-spacing="2.5" fill="#EAE0D3">PRIVATE BY DESIGN</text>
+                    </svg>
+                </div>
+                <div class="whyrum-card-body">
+                    <span class="whyrum-card-label">Our promise</span>
+                    <h3 class="whyrum-card-title">Total <em>Confidentiality</em></h3>
+                    <p class="whyrum-card-text">Plain packaging, encrypted records, discreet billing. Your privacy is never shared, never sold &mdash; ever. This is healthcare designed to feel as private as a conversation with your own doctor.</p>
+                    <ul class="whyrum-card-points">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unmarked packaging</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> PHIPA-compliant records</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Never shared, never sold</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Supporting cards -->
+            <article class="whyrum-card">
+                <div class="whyrum-card-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.005a5 5 0 1 1 7.5 6.567Z"/><path d="M12 6.005V20"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h4 class="whyrum-card-h">Canadian-Licensed Physicians</h4>
+                <p class="whyrum-card-p">Every prescription reviewed and authorized by a licensed Canadian physician &mdash; never bots, never AI, never offshored.</p>
+            </article>
+
+            <article class="whyrum-card">
+                <div class="whyrum-card-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <h4 class="whyrum-card-h">OCP-Accredited Pharmacy</h4>
+                <p class="whyrum-card-p">Genuine medications dispensed from our Ontario College of Pharmacists&ndash;accredited pharmacy, <strong>#311091</strong>.</p>
+            </article>
+
+            <article class="whyrum-card">
+                <div class="whyrum-card-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v2M12 16v2M15 9.5a3 3 0 0 0-3-1.5 2 2 0 0 0-2 2c0 1 1 1.5 2 2s2 1 2 2a2 2 0 0 1-2 2 3 3 0 0 1-3-1.5"/></svg>
+                </div>
+                <h4 class="whyrum-card-h">Transparent Pricing &amp; Direct Billing</h4>
+                <p class="whyrum-card-p">Your assessment is <strong>always free</strong>. Pay only for medication if prescribed &mdash; and we bill your insurance directly when eligible, so there's less hassle and less out-of-pocket cost.</p>
+            </article>
+
+            <article class="whyrum-card">
+                <div class="whyrum-card-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <h4 class="whyrum-card-h">Free Discreet Shipping</h4>
+                <p class="whyrum-card-p">No shipping costs, no identifying labels. Plain unmarked packaging on every order, delivered across Ontario.</p>
+            </article>
         </div>
     </div>
 </section>
@@ -9474,7 +9804,7 @@ a.footer-contact-row:hover { color: #FFFFFF; }
 </section>
 
 <!-- FAQ -->
-<section class="bg-void">
+<section class="bg-void" id="faq">
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow center">Before You Start</span>
